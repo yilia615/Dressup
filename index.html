@@ -59,19 +59,8 @@
   </header>
   <main class="stage">
         <div class="character-frame">
-      <img src="hair_back_1.png" id="img-backHair" class="layer-img back-hair" alt="后发">
-      <img src="base.png" class="character-img" alt="人体">
-      <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
-    </div>
-  </main>
-  <footer class="bottom-panel">
-    <nav class="category-nav" id="categoryNav"></nav>
-    <div class="thumb-area" id="thumbArea">
-      <p class="placeholder-text">选择上方分类，查看对应素材</p>
-    </div>
-  </footer>
-  <script>
-        const CATEGORIES = [
+            <script>
+    const CATEGORIES = [
       { id: 'backHair',  name: '后发' }, { id: 'frontHair', name: '前发' }, { id: 'eyes',      name: '眼睛' }, { id: 'brows',     name: '眉毛' }, { id: 'expression',name: '表情' }, { id: 'top',       name: '上衣' }, { id: 'skirt',     name: '裙子' }, { id: 'pants',     name: '裤子' }, { id: 'socks',     name: '袜子' }, { id: 'shoes',     name: '鞋子' }, { id: 'hat',       name: '帽子' }, { id: 'hairAcc',   name: '发饰' }, { id: 'earring',   name: '耳饰' }, { id: 'extra',     name: '其他' },
     ];
 
@@ -88,6 +77,7 @@
 
     function buildCategoryNav() {
       const nav = document.getElementById('categoryNav');
+      if (!nav) return;
       nav.innerHTML = '';
       CATEGORIES.forEach((cat, index) => {
         const btn = document.createElement('button');
@@ -105,6 +95,7 @@
 
     function renderThumbnails(categoryId) {
       const area = document.getElementById('thumbArea');
+      if (!area) return;
       area.innerHTML = '';
       const items = ITEMS[categoryId] || [];
       
@@ -133,3 +124,6 @@
       buildCategoryNav();
       renderThumbnails('backHair');
     });
+  </script>
+</body>
+</html>
