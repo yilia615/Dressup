@@ -18,7 +18,7 @@
     .btn-save   { background: linear-gradient(135deg, #8fd0e8, #6bb8d8); }
     .stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
     .character-frame { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, rgba(255, 240, 250, 0.9), rgba(240, 235, 255, 0.4)); border-radius: 24px; padding: 12px 24px; }
-    .character-svg { height: 100%; max-height: 70vh; max-width: 90vw; width: auto; }
+    .character-img { height: 100%; max-height: 70vh; max-width: 90vw; width: auto; }
     .stage-hint { position: absolute; bottom: 4px; font-size: 11px; color: #b8a0c8; }
     .bottom-panel { flex-shrink: 0; background: rgba(255, 255, 255, 0.85); border-top: 2px solid rgba(255, 200, 220, 0.6); border-radius: 22px 22px 0 0; padding: 8px 12px 12px; max-height: 38vh; display: flex; flex-direction: column; }
     .category-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
@@ -39,24 +39,7 @@
   </header>
   <main class="stage">
     <div class="character-frame">
-      <svg class="character-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
-        <path d="M120,150 Q100,90 200,70 Q300,90 280,150 L290,320 Q200,360 110,320 Z" fill="#c8a2c8" opacity="0.9"/>
-        <path d="M160,260 L240,260 L270,420 L130,420 Z" fill="#f7c8d8" stroke="#e8a8c0" stroke-width="2"/>
-        <rect x="165" y="420" width="28" height="120" rx="12" fill="#ffe6d5"/>
-        <rect x="207" y="420" width="28" height="120" rx="12" fill="#ffe6d5"/>
-        <ellipse cx="179" cy="548" rx="22" ry="12" fill="#d98cb3"/>
-        <ellipse cx="221" cy="548" rx="22" ry="12" fill="#d98cb3"/>
-        <rect x="188" y="235" width="24" height="30" fill="#ffe6d5"/>
-        <ellipse cx="200" cy="180" rx="70" ry="78" fill="#ffe6d5"/>
-        <path d="M130,160 Q135,95 200,88 Q265,95 270,160 Q250,130 200,128 Q150,130 130,160 Z" fill="#c8a2c8"/>
-        <ellipse cx="170" cy="190" rx="10" ry="14" fill="#5b4a8a"/>
-        <ellipse cx="230" cy="190" rx="10" ry="14" fill="#5b4a8a"/>
-        <circle cx="173" cy="185" r="3" fill="#fff"/>
-        <circle cx="233" cy="185" r="3" fill="#fff"/>
-        <ellipse cx="150" cy="210" rx="12" ry="7" fill="#ffb6c1" opacity="0.6"/>
-        <ellipse cx="250" cy="210" rx="12" ry="7" fill="#ffb6c1" opacity="0.6"/>
-        <path d="M190,218 Q200,228 210,218" stroke="#d98cb3" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
+      <img src="base.png" class="character-img" alt="人体">
       <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
     </div>
   </main>
