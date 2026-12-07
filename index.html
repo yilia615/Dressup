@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>星愿衣橱 · 二次元换装</title>
+  <style>
+    /* 这里放入之前给你的全部 CSS 样式 */
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(160deg, #fdf0f6 0%, #f3e8ff 50%, #e8f0ff 100%); color: #5b4a6a; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+    .top-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 2px solid rgba(255, 200, 220, 0.5); box-shadow: 0 2px 12px rgba(200, 160, 190, 0.15); z-index: 10; }
+    .game-title { font-size: 18px; font-weight: 700; color: #d97aa8; letter-spacing: 1px; white-space: nowrap; }
+    .top-actions { display: flex; gap: 8px; }
+    .btn { border: none; border-radius: 20px; padding: 8px 16px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; box-shadow: 0 3px 8px rgba(200, 140, 170, 0.3); }
+    .btn-reset  { background: linear-gradient(135deg, #ffb8d0, #ff8fb8); }
+    .btn-random { background: linear-gradient(135deg, #c9b0e8, #a882dd); }
+    .btn-save   { background: linear-gradient(135deg, #8fd0e8, #6bb8d8); }
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
+    .character-frame { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, rgba(255, 240, 250, 0.9), rgba(240, 235, 255, 0.4)); border-radius: 24px; padding: 12px 24px; }
+    .character-svg { height: 100%; max-height: 70vh; max-width: 90vw; width: auto; }
+    .stage-hint { position: absolute; bottom: 4px; font-size: 11px; color: #b8a0c8; }
+    .bottom-panel { flex-shrink: 0; background: rgba(255, 255, 255, 0.85); border-top: 2px solid rgba(255, 200, 220, 0.6); border-radius: 22px 22px 0 0; padding: 8px 12px 12px; max-height: 38vh; display: flex; flex-direction: column; }
+    .category-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+    .category-btn { border: none; background: #fdf0f6; color: #a884b8; border-radius: 16px; padding: 7px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .category-btn.active { background: linear-gradient(135deg, #ffb8d0, #ff8fb8); color: #fff; }
+    .thumb-area { flex: 1; overflow-y: auto; padding: 8px 4px; min-height: 70px; }
+    .placeholder-text { font-size: 13px; color: #c8b0d8; width: 100%; text-align: center; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <h1 class="game-title">✨ 星愿衣橱 ✨</h1>
+    <div class="top-actions">
+      <button class="btn btn-reset" id="btnReset">重置</button>
+      <button class="btn btn-random" id="btnRandom">随机</button>
+      <button class="btn btn-save" id="btnSave">保存</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="character-frame">
+      <svg class="character-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120,150 Q100,90 200,70 Q300,90 280,150 L290,320 Q200,360 110,320 Z" fill="#c8a2c8" opacity="0.9"/>
+        <path d="M160,260 L240,260 L270,420 L130,420 Z" fill="#f7c8d8" stroke="#e8a8c0" stroke-width="2"/>
+        <rect x="165" y="420" width="28" height="120" rx="12" fill="#ffe6d5"/>
+        <rect x="207" y="420" width="28" height="120" rx="12" fill="#ffe6d5"/>
+        <ellipse cx="179" cy="548" rx="22" ry="12" fill="#d98cb3"/>
+        <ellipse cx="221" cy="548" rx="22" ry="12" fill="#d98cb3"/>
+        <rect x="188" y="235" width="24" height="30" fill="#ffe6d5"/>
+        <ellipse cx="200" cy="180" rx="70" ry="78" fill="#ffe6d5"/>
+        <path d="M130,160 Q135,95 200,88 Q265,95 270,160 Q250,130 200,128 Q150,130 130,160 Z" fill="#c8a2c8"/>
+        <ellipse cx="170" cy="190" rx="10" ry="14" fill="#5b4a8a"/>
+        <ellipse cx="230" cy="190" rx="10" ry="14" fill="#5b4a8a"/>
+        <circle cx="173" cy="185" r="3" fill="#fff"/>
+        <circle cx="233" cy="185" r="3" fill="#fff"/>
+        <ellipse cx="150" cy="210" rx="12" ry="7" fill="#ffb6c1" opacity="0.6"/>
+        <ellipse cx="250" cy="210" rx="12" ry="7" fill="#ffb6c1" opacity="0.6"/>
+        <path d="M190,218 Q200,228 210,218" stroke="#d98cb3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
+    </div>
+  </main>
+  <footer class="bottom-panel">
+    <nav class="category-nav" id="categoryNav"></nav>
+    <div class="thumb-area" id="thumbArea">
+      <p class="placeholder-text">选择上方分类，查看对应素材</p>
+    </div>
+  </footer>
+  <script>
+    const CATEGORIES = [
+      { id: 'backHair',  name: '后发' }, { id: 'frontHair', name: '前发' }, { id: 'eyes',      name: '眼睛' }, { id: 'brows',     name: '眉毛' }, { id: 'expression',name: '表情' }, { id: 'top',       name: '上衣' }, { id: 'skirt',     name: '裙子' }, { id: 'pants',     name: '裤子' }, { id: 'socks',     name: '袜子' }, { id: 'shoes',     name: '鞋子' }, { id: 'hat',       name: '帽子' }, { id: 'hairAcc',   name: '发饰' }, { id: 'earring',   name: '耳饰' }, { id: 'extra',     name: '其他' },
+    ];
+    function buildCategoryNav() {
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = '';
+      CATEGORIES.forEach((cat, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'category-btn' + (index === 0 ? ' active' : '');
+        btn.textContent = cat.name;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('thumbArea').innerHTML = `<p class="placeholder-text">「${cat.name}」素材将在第二阶段接入</p>`;
+        });
+        nav.appendChild(btn);
+      });
+    }
+    document.getElementById('btnReset').addEventListener('click', () => alert('重置功能将在第四阶段实现 ✨'));
+    document.getElementById('btnRandom').addEventListener('click', () => alert('随机搭配功能将在第四阶段实现 ✨'));
+    document.getElementById('btnSave').addEventListener('click', () => alert('保存图片功能将在第四阶段实现 ✨'));
+    window.addEventListener('DOMContentLoaded', buildCategoryNav);
+  </script>
+</body>
+</html>
