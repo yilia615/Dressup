@@ -18,7 +18,16 @@
     .btn-save   { background: linear-gradient(135deg, #8fd0e8, #6bb8d8); }
     .stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
     .character-frame { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, rgba(255, 240, 250, 0.9), rgba(240, 235, 255, 0.4)); border-radius: 24px; padding: 12px 24px; }
-    .character-img { height: 100%; max-height: 70vh; max-width: 90vw; width: auto; }
+    .character-img, .layer-img {
+      position: absolute;
+      height: 100%;
+      max-height: 70vh;
+      max-width: 90vw;
+      width: auto;
+      filter: drop-shadow(0 8px 20px rgba(200, 150, 190, 0.25));
+    }
+    .character-img { z-index: 2; }
+    .back-hair { z-index: 1; }
     .stage-hint { position: absolute; bottom: 4px; font-size: 11px; color: #b8a0c8; }
     .bottom-panel { flex-shrink: 0; background: rgba(255, 255, 255, 0.85); border-top: 2px solid rgba(255, 200, 220, 0.6); border-radius: 22px 22px 0 0; padding: 8px 12px 12px; max-height: 38vh; display: flex; flex-direction: column; }
     .category-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
@@ -38,7 +47,8 @@
     </div>
   </header>
   <main class="stage">
-    <div class="character-frame">
+        <div class="character-frame">
+      <img src="hair_back_1.png" class="layer-img back-hair" alt="后发">
       <img src="base.png" class="character-img" alt="人体">
       <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
     </div>
