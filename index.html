@@ -35,6 +35,17 @@
     .category-btn.active { background: linear-gradient(135deg, #ffb8d0, #ff8fb8); color: #fff; }
     .thumb-area { flex: 1; overflow-y: auto; padding: 8px 4px; min-height: 70px; }
     .placeholder-text { font-size: 13px; color: #c8b0d8; width: 100%; text-align: center; padding-top: 20px; }
+        .thumb-btn {
+      width: 65px;
+      height: 65px;
+      border-radius: 12px;
+      border: 2px solid #fdf0f6;
+      background: #fff;
+      padding: 2px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .thumb-btn:active { transform: scale(0.9); }
   </style>
 </head>
 <body>
@@ -48,7 +59,7 @@
   </header>
   <main class="stage">
         <div class="character-frame">
-      <img src="hair_back_1.png" class="layer-img back-hair" alt="后发">
+      <img src="hair_back_1.png" id="img-backHair"class="layer-img back-hair" alt="后发">
       <img src="base.png" class="character-img" alt="人体">
       <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
     </div>
@@ -60,9 +71,21 @@
     </div>
   </footer>
   <script>
-    const CATEGORIES = [
+        const CATEGORIES = [
       { id: 'backHair',  name: '后发' }, { id: 'frontHair', name: '前发' }, { id: 'eyes',      name: '眼睛' }, { id: 'brows',     name: '眉毛' }, { id: 'expression',name: '表情' }, { id: 'top',       name: '上衣' }, { id: 'skirt',     name: '裙子' }, { id: 'pants',     name: '裤子' }, { id: 'socks',     name: '袜子' }, { id: 'shoes',     name: '鞋子' }, { id: 'hat',       name: '帽子' }, { id: 'hairAcc',   name: '发饰' }, { id: 'earring',   name: '耳饰' }, { id: 'extra',     name: '其他' },
     ];
+
+    const ITEMS = {
+      backHair: [
+        { id: 'hair1', name: '长发', img: 'hair_back_1.png' },
+        { id: 'hair2', name: '双马尾', img: 'hair_back_2.png' } 
+      ],
+      frontHair: [],
+      eyes: []
+    };
+
+    let currentCategory = 'backHair';
+
     function buildCategoryNav() {
       const nav = document.getElementById('categoryNav');
       nav.innerHTML = '';
@@ -73,15 +96,40 @@
         btn.addEventListener('click', () => {
           document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          document.getElementById('thumbArea').innerHTML = `<p class="placeholder-text">「${cat.name}」素材将在第二阶段接入</p>`;
+          currentCategory = cat.id;
+          renderThumbnails(cat.id);
         });
         nav.appendChild(btn);
       });
     }
-    document.getElementById('btnReset').addEventListener('click', () => alert('重置功能将在第四阶段实现 ✨'));
-    document.getElementById('btnRandom').addEventListener('click', () => alert('随机搭配功能将在第四阶段实现 ✨'));
-    document.getElementById('btnSave').addEventListener('click', () => alert('保存图片功能将在第四阶段实现 ✨'));
-    window.addEventListener('DOMContentLoaded', buildCategoryNav);
-  </script>
-</body>
-</html>
+
+    function renderThumbnails(categoryId) {
+      const area = document.getElementById('thumbArea');
+      area.innerHTML = '';
+      const items = ITEMS[categoryId] || [];
+      
+      if (items.length === 0) {
+        area.innerHTML = `<p class="placeholder-text">「${CATEGORIES.find(c => c.id === categoryId).name}」暂无素材，快去画吧！</p>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'thumb-btn';
+        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: contain;">`;
+        
+        btn.addEventListener('click', () => {
+          const targetImg = document.getElementById('img-' + categoryId);
+          if (targetImg) {
+            targetImg.src = item.img;
+          }
+        });
+        
+        area.appendChild(btn);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildCategoryNav();
+      renderThumbnails('backHair');
+    });
