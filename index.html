@@ -29,6 +29,7 @@
     }
     .character-img { z-index: 2; }
     .back-hair { z-index: 1; }
+    .front-hair { z-index: 3; }
     .stage-hint { position: absolute; bottom: 4px; font-size: 11px; color: #b8a0c8; }
     
     .bottom-panel { flex-shrink: 0; background: rgba(255, 255, 255, 0.85); border-top: 2px solid rgba(255, 200, 220, 0.6); border-radius: 22px 22px 0 0; padding: 8px 12px 12px; max-height: 38vh; display: flex; flex-direction: column; }
@@ -66,6 +67,7 @@
     <div class="character-frame">
       <img src="hair_back_1.png" id="img-backHair" class="layer-img back-hair" alt="后发">
       <img src="base.png" class="character-img" alt="人体">
+      <img src="hair_front_1.png" id="img-frontHair" class="layer-img front-hair" alt="前发">
       <p class="stage-hint">（这是占位人物，第二阶段会替换为可换装的 PNG 图层）</p>
     </div>
   </main>
@@ -87,7 +89,9 @@
         { id: 'hair1', name: '长发', img: 'hair_back_1.png' },
         { id: 'hair2', name: '双马尾', img: 'hair_back_2.png' } 
       ],
-      frontHair: [],
+      frontHair: [
+        { id: 'fhair1', name: '刘海1', img: 'hair_front_1.png' }
+      ],
       eyes: []
     };
 
